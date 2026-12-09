@@ -1,0 +1,11 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: quickbite-demo
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+# ĐÃ XÓA cấu hình logging.level cứng tại đây!
+# Cấp độ log sẽ được quản lý riêng biệt trong application-dev.yml và application-prod.yml

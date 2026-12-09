@@ -1,0 +1,5 @@
+# Cấu hình Log Level cho môi trường PRODUCTION (gọn nhẹ, chống tràn ổ cứng)
+logging:
+  level:
+    root: INFO
+    com.example: INFO

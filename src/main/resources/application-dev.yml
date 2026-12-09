@@ -1,0 +1,5 @@
+# Cấu hình Log Level cho môi trường DEV (chi tiết để debug lỗi)
+logging:
+  level:
+    root: DEBUG
+    com.example: TRACE

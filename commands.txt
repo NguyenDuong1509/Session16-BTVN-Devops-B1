@@ -1,0 +1,29 @@
+================================================================================
+SESSION 16 - BÀI TẬP 1: CẤU HÌNH LOG LEVEL PHÂN BIỆT MÔI TRƯỜNG (DEV / PROD)
+================================================================================
+
+1. CHẠY ỨNG DỤNG VỚI PROFILE 'dev' (XEM LOG CHI TIẾT DEBUG / TRACE)
+--------------------------------------------------------------------------------
+# Cách 1: Truyền tham số dòng lệnh cho file JAR:
+java -jar build/libs/demo-1.0.0.jar --spring.profiles.active=dev
+
+# Cách 2: Chạy bằng Gradle:
+SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun
+
+# Console sẽ hiển thị đầy đủ: TRACE, DEBUG, INFO, WARN, ERROR
+
+2. CHẠY ỨNG DỤNG VỚI PROFILE 'prod' (CHỈ HIỂN THỊ TỪ MỨC INFO TRỞ LÊN)
+--------------------------------------------------------------------------------
+# Cách 1: Truyền tham số dòng lệnh cho file JAR:
+java -jar build/libs/demo-1.0.0.jar --spring.profiles.active=prod
+
+# Cách 2: Truyền qua biến môi trường (chuẩn Docker / Kubernetes):
+export SPRING_PROFILES_ACTIVE=prod
+java -jar build/libs/demo-1.0.0.jar
+
+# Cách 3: Chạy bằng Gradle:
+./gradlew bootRun --args='--spring.profiles.active=prod'
+
+# Kết quả trên Console khi chạy profile 'prod':
+# - Dòng TRACE và DEBUG biến mất hoàn toàn!
+# - Chỉ còn INFO, WARN, ERROR -> Giảm > 90% dung lượng ổ cứng log mỗi ngày.
